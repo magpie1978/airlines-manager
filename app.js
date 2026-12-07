@@ -354,7 +354,7 @@ async function loadAffiliatedHubs() {
 }
 
 async function loadSupabaseData() {
-  const hubs = ["BOM","CGK","MPM","BKK","DEL"];
+  const hubs = ["BOM","CGK","MPM","BKK","DEL","PEK"];
   const batches = await Promise.all(hubs.map(readProductionHub));
   const aircraft = await loadCSVFile("./data/aircraft.csv");
   return {routes:batches.flatMap(x=>x.routes),pricing:batches.flatMap(x=>x.pricing),aircraft};
